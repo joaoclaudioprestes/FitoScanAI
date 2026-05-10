@@ -1,0 +1,30 @@
+# Environment
+.venv/
+.python-version
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data — large image datasets, not committed (use DVC or external storage)
+data/raw/
+data/processed/
+
+# Models — large binary weights
+models/
+
+# Temp / generated outputs
+output_*.png
+VALIDATION_REPORT.md
+
+# Junk
+"notebooks/<!DOCTYPE html>.html"
+
+# Secrets / local config
+.env
+*.local
