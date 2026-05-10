@@ -11,14 +11,14 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-# Data — large image datasets, not committed (use DVC or external storage)
-data/raw/
-data/processed/
+# Data — datasets and generated stats (use DVC or external storage)
+data/
 
 # Models — large binary weights
 models/
 
-# Temp / generated outputs
+# Generated outputs and results
+results/
 output_*.png
 VALIDATION_REPORT.md
 
