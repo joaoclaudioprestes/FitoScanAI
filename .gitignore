@@ -25,6 +25,9 @@ VALIDATION_REPORT.md
 # Junk
 "notebooks/<!DOCTYPE html>.html"
 
+# Local-only notes (not for the repo)
+NOTES.md
+
 # Secrets / local config
 .env
 *.local

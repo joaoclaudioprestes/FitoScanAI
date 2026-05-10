@@ -1,181 +1,63 @@
-Perfeito — vou te estruturar isso como **tarefas claras de README**, no padrão de projeto (checklist + objetivo + entregável). Você pode literalmente colar isso no seu repo.
+# FitoScanAI
 
----
+Plant disease diagnosis system based on Transfer Learning, designed for mobile field use.
 
-# 📋 Próximas Tarefas — Agroveo Scan (pós-download do dataset)
+The model classifies diseases across 4 crops — citrus, corn, soybean, and sugarcane — from leaf images captured in the field.
 
-## 🔹 Fase 2 — Preparação dos Dados
+## Dataset
 
----
+| Attribute | Value |
+|-----------|-------|
+| Crops | Citrus, Corn, Soybean, Sugarcane |
+| Classes | 49 diseases |
+| Total images | 27,250 |
+| Resolution | 224 × 224 px (RGB) |
+| Split | 70% train / 15% val / 15% test |
 
-## ✅ 2.1 — Verificação do Dataset (Sanidade)
+The dataset is **heavily imbalanced** — class sizes range from 1 to 3,847 images. See `data/dataset_stats.json` for full per-class counts.
 
-**Objetivo:**
-Garantir que o dataset está íntegro, organizado e adequado para treinamento.
+## Notebooks
 
-**Tarefas:**
+| # | Notebook | Description |
+|---|----------|-------------|
+| 01 | `01_data_preparation` | Preprocess raw images (resize, RGB, normalize) — runs on Google Colab |
+| 02 | `02_data_exploration` | EDA: list classes, count images, visualize distribution |
+| 03 | `03_data_split` | Stratified 70/15/15 split into train/val/test |
+| 04 | `04_data_augmentation` | Configure on-the-fly augmentation pipeline |
+| 05 | `05_dataset_statistics` | Compute and export dataset stats to JSON |
+| 06 | `06_model_baseline` | Train MobileNetV2 baseline, evaluate with confusion matrix |
 
-* [ ] Listar todas as classes (doenças)
-* [ ] Contar número de imagens por classe
-* [ ] Gerar tabela de distribuição (`classe × quantidade`)
-* [ ] Plotar gráfico de distribuição
-* [ ] Visualizar amostras de imagens aleatórias
+## Results (Baseline)
 
-**Critérios de validação:**
+| Metric | Value |
+|--------|-------|
+| Model | MobileNetV2 (frozen base + Dense head) |
+| Val accuracy | ~89.7% |
+| Epochs | 20 |
+| Parameters trained | ~21K of 2.28M total |
 
-* Nenhuma classe vazia
-* Sem arquivos corrompidos
-* Distribuição compreendida (mesmo que desbalanceada)
+## Setup
 
-**Entregáveis:**
-
-* `results/distribuicao_classes.png`
-* Estatísticas para o TCC (Capítulo 3)
-
----
-
-## ✅ 2.2 — Split Treino / Validação / Teste (70/15/15)
-
-**Objetivo:**
-Criar um dataset confiável para treinamento e avaliação.
-
-**Tarefas:**
-
-* [ ] Dividir cada classe em:
-
-  * 70% treino
-  * 15% validação
-  * 15% teste
-* [ ] Garantir divisão estratificada
-* [ ] Fixar `random_seed = 42`
-* [ ] Criar estrutura:
-
-```
-data/processed/
-├── train/
-├── val/
-├── test/
+```bash
+uv sync
 ```
 
-**Critérios de validação:**
+Requires Python 3.13+. Main dependencies: TensorFlow, NumPy, Pandas, scikit-learn, Matplotlib, Seaborn.
 
-* Nenhuma imagem repetida entre splits
-* Mesma proporção de classes em todos os conjuntos
+## Project Structure
 
-**Entregáveis:**
-
-* Dataset organizado em `data/processed/`
-
----
-
-## ✅ 2.3 — Pipeline de Data Augmentation
-
-**Objetivo:**
-Aumentar a robustez do modelo para condições reais.
-
-**Tarefas:**
-
-* [ ] Normalizar imagens (`pixels / 255`)
-* [ ] Aplicar augmentation no treino:
-
-  * rotação
-  * zoom
-  * deslocamento
-  * brilho
-  * flip horizontal
-* [ ] Criar generators:
-
-  * `train_generator`
-  * `val_generator`
-  * `test_generator`
-
-**Critérios de validação:**
-
-* Augmentation aplicado apenas no treino
-* Val/test sem alteração (apenas normalização)
-
-**Entregáveis:**
-
-* Pipeline funcional de dados
-* `results/augmentation_exemplos.png`
-
----
-
-## ✅ 2.4 — Documentação do Dataset
-
-**Objetivo:**
-Registrar informações para reprodutibilidade e TCC.
-
-**Tarefas:**
-
-* [ ] Calcular:
-
-  * total de imagens
-  * total de classes
-  * tamanho de cada split
-* [ ] Registrar:
-
-  * resolução (224x224)
-  * normalização
-  * seed utilizada
-* [ ] Salvar em JSON
-
-**Entregáveis:**
-
-* `results/dataset_stats.json`
-
----
-
-# 🔹 Próxima Fase (após concluir acima)
-
-## 🔜 Fase 3 — Modelo Base
-
-**Próximo passo:**
-
-* Treinar MobileNetV2 sem compressão
-
----
-
-# 🎯 Resumo do que fazer agora
-
-```text
-[AGORA]
-✔ Verificar dataset
-
-[EM SEGUIDA]
-→ Fazer split (70/15/15)
-
-[DEPOIS]
-→ Data augmentation
-→ Preparar generators
 ```
-
----
-
-Se quiser, posso te mandar o próximo README já no mesmo formato para **Fase 3 (treinamento do modelo base)** — que é onde o projeto começa a ficar interessante de verdade.
-
-
-
-# 📂 Estrutura dos Notebooks
-01_dataset_exploration.ipynb
-👉 Primeiro contato com os dados
-listar classes
-contar imagens por classe
-plotar distribuição
-visualizar imagens
-02_data_split.ipynb
-👉 Criar dataset correto
-split 70/15/15
-estrutura train/val/test
-garantir reprodutibilidade (seed)
-03_data_augmentation.ipynb
-👉 Preparar dados pro modelo
-ImageDataGenerator
-augmentation (rotação, zoom, brilho…)
-criar generators
-04_dataset_statistics.ipynb
-👉 Gerar dados pro TCC
-total de imagens
-total de classes
-tamanho dos splits
-salvar JSON
+FitoScanAI/
+├── notebooks/          # Jupyter notebooks (pipeline)
+├── data/               # Datasets — not committed (gitignored)
+│   ├── raw/
+│   └── processed/
+├── models/             # Trained weights — not committed (gitignored)
+│   ├── base/
+│   ├── distilled/
+│   ├── pruned/
+│   └── quantized/
+├── results/            # Generated outputs — not committed (gitignored)
+├── pyproject.toml
+└── uv.lock
+```
