@@ -31,3 +31,6 @@ NOTES.md
 # Secrets / local config
 .env
 *.local
+
+
+.claude
