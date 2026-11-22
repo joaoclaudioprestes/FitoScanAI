@@ -32,5 +32,6 @@ NOTES.md
 .env
 *.local
 
+/imagens
 
 .claude
