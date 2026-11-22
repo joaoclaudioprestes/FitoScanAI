@@ -14,4 +14,8 @@ dependencies = [
     "scipy>=1.17.1",
     "seaborn>=0.13.2",
     "tensorflow>=2.21.0",
+    # tfmot only speaks the Keras 2 API; on TF >= 2.16 tf.keras is Keras 3, so
+    # notebooks that touch models import tf_keras explicitly.
+    "tf-keras>=2.21.0",
+    "tensorflow-model-optimization>=0.8.1",
 ]
